@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Block Puzzle Multiplayer</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-noise"></div>
+    <main class="app-shell">
+      <section id="start-screen" class="screen active">
+        <h1 class="game-title">Neon Block Clash</h1>
+        <p class="subtitle">Multiplayer puzzle duel in real-time</p>
+        <form id="start-form" class="card">
+          <label for="player-name">Player Name</label>
+          <input id="player-name" maxlength="30" placeholder="Enter your name" required />
+          <label for="room-id">Room</label>
+          <input id="room-id" maxlength="30" placeholder="public" />
+          <button id="start-btn" type="submit">Start Game</button>
+        </form>
+      </section>
+
+      <section id="game-screen" class="screen">
+        <header class="top-bar card">
+          <div>
+            <p class="label">Player</p>
+            <h2 id="player-label">-</h2>
+          </div>
+          <div>
+            <p class="label">Score</p>
+            <h2 id="score-label">0</h2>
+          </div>
+          <div>
+            <p class="label">Room</p>
+            <h2 id="room-label">public</h2>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <div class="panel card">
+            <canvas id="game-canvas" width="420" height="420"></canvas>
+            <div id="piece-rack" class="piece-rack"></div>
+            <div class="actions">
+              <button id="power-bomb" class="secondary-btn">Bomb</button>
+              <button id="power-clear" class="secondary-btn">Clear Row</button>
+            </div>
+          </div>
+
+          <aside class="sidebar">
+            <section class="card">
+              <h3>Opponents</h3>
+              <div id="opponents"></div>
+            </section>
+
+            <section class="card">
+              <h3>Leaderboard</h3>
+              <ol id="leaderboard"></ol>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="game-over-screen" class="screen">
+        <div class="card game-over-card">
+          <h2>Game Over</h2>
+          <p>Your final score</p>
+          <h1 id="final-score">0</h1>
+          <button id="restart-btn">Play Again</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="./ui.js"></script>
+    <script type="module" src="./socket.js"></script>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>

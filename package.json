@@ -1,0 +1,31 @@
+{
+  "name": "block-puzzle-multiplayer",
+  "version": "1.0.0",
+  "description": "Production-level block puzzle multiplayer game with Canvas, Socket.io, and MongoDB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "keywords": [
+    "block-puzzle",
+    "multiplayer",
+    "socket.io",
+    "canvas",
+    "express",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.6.2",
+    "socket.io": "^4.7.5",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

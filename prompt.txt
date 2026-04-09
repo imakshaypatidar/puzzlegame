@@ -1,0 +1,120 @@
+Build a production-level Block Puzzle Multiplayer Game exactly with the following requirements.
+
+PROJECT GOAL
+- Create a Block Puzzle Game (Tetris/Block Blast style) where:
+  - blocks are placed in a grid
+  - completed rows/columns disappear
+  - score increases on line clears
+  - game ends when no valid placement remains
+
+MANDATORY TECH STACK
+- Frontend: HTML5 Canvas + Vanilla JavaScript (modular)
+- Backend: Node.js + Express.js
+- Multiplayer: Socket.io (real-time)
+- Database: MongoDB + Mongoose
+
+FEATURES TO IMPLEMENT
+
+1) Core Gameplay
+- 10x10 board grid
+- block shapes: L, T, square, line (and compatible variants)
+- piece rack with selectable pieces
+- click placement and drag-and-drop placement
+- line clear logic for both full rows and full columns
+- score system with combo bonus
+
+2) Multiplayer
+- real-time room system
+- each player has name, socket ID, score
+- show opponent boards in mini preview
+- sync moves instantly
+- handle:
+  - join room
+  - player move/update board
+  - game over
+  - disconnect
+  - reconnect
+
+3) Backend APIs
+- POST /api/start-game
+- POST /api/save-score
+- GET /api/leaderboard
+
+4) Database Schemas
+- Player:
+  - name
+  - socketId
+  - currentScore
+- Score:
+  - playerName
+  - score
+  - createdAt
+
+5) UI/UX (High Priority)
+- modern premium dark neon arcade look
+- responsive layout
+- clean board visuals
+- glowing colorful rounded blocks
+- screens:
+  - start screen
+  - game screen
+  - game over screen
+
+6) Animations (High Priority)
+- smooth placement bounce
+- snap-to-grid feel
+- line clear flash + fade/shrink
+- particle burst on clear
+- score counting animation
+- screen transitions
+- button hover animations
+
+7) Performance
+- requestAnimationFrame loop
+- stable ~60 FPS
+- deltaTime updates
+- optimized rendering
+
+8) Bonus
+- power-ups (bomb, clear row)
+- mobile touch support
+- reconnect-safe socket flow
+
+REQUIRED FOLDER STRUCTURE
+- /frontend
+  - index.html
+  - style.css
+  - game.js
+  - ui.js
+  - socket.js
+  - assets/
+- /backend
+  - server.js
+  - routes/
+  - models/
+  - controllers/
+  - sockets/
+
+PROJECT FLOW
+1. user enters name
+2. joins room
+3. game starts
+4. player places pieces
+5. score updates and syncs
+6. opponent board updates in real-time
+7. game over triggers
+8. score saved to MongoDB
+9. leaderboard refreshed
+
+DELIVERABLES
+- complete working frontend code
+- complete working backend code
+- fully wired Socket.io + MongoDB integration
+- polished UI and animations
+- setup instructions and run commands
+
+IMPORTANT
+- do not skip any part
+- keep code modular, production-style
+- avoid breaking game logic
+- ensure end-to-end working integration
